@@ -1,0 +1,80 @@
+:root {
+    --primary: #007bff;
+    --secondary: #6c757d;
+    --success: #28a745;
+    --danger: #dc3545;
+    --dark: #212529;
+    --light: #f8f9fa;
+    --gray: #e9ecef;
+}
+
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+body { background: var(--gray); color: var(--dark); }
+
+/* Login */
+#login-screen {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #004e92, #000428);
+}
+.login-card {
+    background: white; padding: 2.5rem; border-radius: 12px; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4); text-align: center; width: 350px;
+}
+.login-card select { width: 100%; padding: 12px; margin: 1.5rem 0; border-radius: 8px; border: 1px solid #ddd; }
+
+/* Layout Geral */
+header { 
+    background: var(--dark); color: white; padding: 1rem 5%; 
+    display: flex; justify-content: space-between; align-items: center;
+}
+.btn-logout { background: none; border: 1px solid #555; color: white; padding: 5px 15px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+.btn-logout:hover { background: var(--danger); border-color: var(--danger); }
+
+nav { display: flex; gap: 25px; background: white; padding: 12px 5%; border-bottom: 1px solid #ddd; }
+.nav-link { text-decoration: none; color: var(--secondary); font-weight: 600; cursor: pointer; transition: 0.2s; }
+.nav-link.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+.container { padding: 2rem 5%; }
+.card { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 2rem; }
+
+/* Tabelas e Busca */
+.search-bar { margin-bottom: 1.5rem; }
+.search-bar input { width: 100%; padding: 12px 20px; border-radius: 25px; border: 1px solid #ccc; font-size: 1rem; }
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 14px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #f8f9fa; color: #666; font-size: 0.9rem; }
+.status-pending { color: var(--danger); font-weight: 600; background: #ffebeb; padding: 4px 8px; border-radius: 4px; }
+.status-paid { color: var(--success); font-weight: 600; background: #e7f9ed; padding: 4px 8px; border-radius: 4px; }
+
+/* Formulários */
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: 600; color: #444; }
+input, select, textarea { width: 100%; padding: 11px; border: 1px solid #ddd; border-radius: 6px; }
+.gastos-section { background: #fcfcfc; border: 1px dashed #ccc; padding: 15px; border-radius: 8px; margin: 15px 0; }
+.btn-add { background: var(--secondary); color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; }
+.btn-primary { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
+
+/* Calculadora */
+#calc-toggle {
+    position: fixed; bottom: 25px; right: 25px; width: 65px; height: 65px;
+    background: var(--primary); color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2); z-index: 1000; font-size: 1.5rem;
+}
+#calculator {
+    position: fixed; bottom: 100px; right: 25px; width: 280px; background: #222;
+    padding: 15px; border-radius: 12px; display: none; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+#calc-display { width: 100%; height: 60px; background: #444; color: white; text-align: right; padding: 15px; font-size: 1.5rem; margin-bottom: 10px; border: none; }
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.calc-grid button { padding: 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1.1rem; background: #555; color: white; }
+.calc-grid button.op { background: #f39c12; }
+.calc-grid button:hover { opacity: 0.8; }
+
+/* Modal */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; z-index: 2000; }
+.modal-content { background: white; padding: 2rem; border-radius: 12px; width: 90%; max-width: 550px; }
+.modal-actions { margin-top: 20px; display: flex; gap: 10px; }
+.btn-secondary { background: var(--secondary); color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; flex: 1; }
+.btn-danger { background: var(--danger); color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; flex: 1; }

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA Climatização & Elétrica - Sistema OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <h2>LA Climatização</h2>
+            <p>Selecione seu perfil</p>
+            <select id="user-select">
+                <option value="Lucas Araújo">Lucas Araújo</option>
+                <option value="Antônio Carlos">Antônio Carlos</option>
+            </select>
+            <button onclick="login()">Entrar no Sistema</button>
+        </div>
+    </div>
+
+    <div id="main-app">
+        <header>
+            <div id="logo"><strong>LA</strong> CLIMATIZAÇÃO</div>
+            <div id="user-logged"></div>
+            <button onclick="logout()" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+        </header>
+
+        <nav>
+            <a onclick="showView('dashboard')" id="nav-dashboard" class="nav-link active">Dashboard</a>
+            <a onclick="showView('new-os')" id="nav-new-os" class="nav-link">Lançar OS</a>
+        </nav>
+
+        <div class="container">
+            <div id="view-dashboard" class="view">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Pesquisar por cliente, data ou OS..." onkeyup="filterOS()">
+                </div>
+                <div class="card">
+                    <h3>Ordens de Serviço</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>OS #</th>
+                                    <th>Cliente</th>
+                                    <th>Data</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="os-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-new-os" class="view" style="display:none;">
+                <div class="card">
+                    <h3>Nova Ordem de Serviço</h3>
+                    <form id="os-form">
+                        <div class="form-group">
+                            <label>Cliente / Empresa</label>
+                            <input type="text" id="os-cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CPF / CNPJ</label>
+                            <input type="text" id="os-doc">
+                        </div>
+                        <div class="form-group">
+                            <label>Contato</label>
+                            <input type="text" id="os-contato">
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição do Serviço</label>
+                            <textarea id="os-desc" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor Total (R$)</label>
+                            <input type="number" id="os-total" step="0.01" required>
+                        </div>
+                        
+                        <div class="gastos-section">
+                            <h4>Gastos da OS</h4>
+                            <div id="gastos-container"></div>
+                            <button type="button" class="btn-add" onclick="addGastoField()">+ Adicionar Gasto</button>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Gerar Ordem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="os-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Detalhes da OS</h3>
+            <div id="modal-details"></div>
+            <div class="modal-actions">
+                <button onclick="closeModal()" class="btn-secondary">Fechar</button>
+                <button id="btn-pdf" class="btn-primary">Gerar PDF</button>
+                <button id="btn-delete" class="btn-danger">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="calc-toggle" onclick="toggleCalc()"><i class="fas fa-calculator"></i></div>
+    <div id="calculator">
+        <input type="text" id="calc-display" readonly>
+        <div class="calc-grid">
+            <button onclick="clearCalc()">C</button>
+            <button onclick="press('%')">%</button>
+            <button onclick="press('/')" class="op">/</button>
+            <button onclick="press('*')" class="op">x</button>
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button onclick="press('-')" class="op">-</button>
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button onclick="press('+')" class="op">+</button>
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button onclick="calculate('=')" class="op">=</button>
+            <button onclick="press('0')" style="grid-column: span 2;">0</button>
+            <button onclick="press('.')">.</button>
+            <button onclick="toggleCalc()">X</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
